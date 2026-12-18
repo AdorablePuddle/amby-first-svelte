@@ -23,6 +23,7 @@
 		width: 100%;
 		height: 100vh;
 		justify-content: start;
+		align-items: center;
 	}
 
 	.btn-primary {
@@ -48,7 +49,7 @@
 		display: flex;
 		background-color: var(--color-template-box-gray);
 		flex-direction: column;
-		width: auto;
+		width: 99%;
 		justify-content: center;
 		border-style: var(--tw-border-style);
 		border-width: 1px;

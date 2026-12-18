@@ -19,6 +19,7 @@
 	</div>
 	<div class = "flex flex-row justify-center">
 		<ButtonRouter route = "/runes" label = "Goto rune page"/>
-		<ButtonRouter route = "/logics" label = "Goto logics page"/>
+		<ButtonRouter route = "/logics" label = "Goto logic page"/>
+		<ButtonRouter route = "/events" label = "Goto event page"/>
 	</div>
 </div>

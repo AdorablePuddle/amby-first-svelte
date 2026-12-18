@@ -2,6 +2,7 @@
 	import breadImg from "#lib/assets/bread.svg";
 	import Food from "./components/Food.svelte";
 	import { foodies } from "#lib/state.svelte.ts";
+    import { ApiError } from "#lib/error.ts";
 
 	let breadCount = $state(0);
 
@@ -37,10 +38,42 @@
 			breadCount += Number(foodies[removed.name].point);
 		}
 	}
+
+	type DiceResult = {
+		value: number
+	};
+
+	const rollDice = async (faces = 6): Promise<DiceResult> => {
+		const result = await fetch(`/api/dice?faces=${faces}`);
+		const body = await result.json();
+
+		if (!result.ok || !body.success) {
+			throw new ApiError(body.error?.status ?? 500, body.error?.code ?? "Internal Server Error", body.error?.message ?? "Roll failed for unknown reason.");
+		}
+
+		return body.data;
+	}
+
+	let dicePromise = $state<Promise<DiceResult> | null>(null);
+
+	const diceFaces = [
+		4, 6, 8, 10, 12, 20, 100
+	]
 </script>
 
 <!-- Main function -->
 <div class = "page-primary">
+	<div class = "template-box h-12">
+		<div class = "flex-hbox">
+			{#each { length: breadCount }}
+			<img 
+				class = "transition duration-200 ease-out w-10 mx-1 hover:rotate-360"
+				src = { breadImg } 
+				alt = "A bread loaf" 
+			/>
+			{/each}
+		</div>
+	</div>
 	<div class = "template-box">
 		<div class = "flex-hbox">
 			<button
@@ -81,7 +114,7 @@
 		{/if}
 	</div>
 	<div class = "template-box">
-		<div class = "flex-hbox">
+		<div class = "flex-hbox h-10">
 			{#each foods as food (food.id)}
 				<Food name = {food.name} selected = { food.id === foods.length - 1 }/>
 			{/each}
@@ -99,13 +132,25 @@
 	</div>
 	<div class = "template-box">
 		<div class = "flex-hbox">
-			{#each { length: breadCount }}
-			<img 
-				class = "transition duration-200 ease-out w-10 mx-2 hover:rotate-360"
-				src = { breadImg } 
-				alt = "A bread loaf" 
-			/>
+			{#each diceFaces as dice (dice)}
+				<button
+					class = "btn-primary w-15 h-15 content-center"
+					onclick = { () => dicePromise = rollDice(dice) }
+				>
+					D{dice}
+				</button>
 			{/each}
+		</div>
+		<div class = "flex-hbox">
+			{#if dicePromise}
+				{#await dicePromise}
+					<p class = "text-primary">Rolling...</p>
+				{:then result} 
+					<p class = "text-primary">{result.value}</p>
+				{:catch error}
+					<p class = "text-primary">{error.code}: {error.message}</p>
+				{/await}
+			{/if}
 		</div>
 	</div>
 </div>
