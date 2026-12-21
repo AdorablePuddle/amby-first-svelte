@@ -67,9 +67,18 @@
 		width: auto;
 		justify-content: center;
 	}
+
+	.flex-vbox {
+		display: flex;
+		flex-direction: column;
+		width: auto;
+		justify-content: center;
+	}
 	
 	.text-primary {
 		font-family: var(--font-mono);
 		text-align: center;		
 	}
+
+
 }

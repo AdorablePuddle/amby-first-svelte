@@ -77,7 +77,7 @@
 	<div class = "template-box">
 		<div class = "flex-hbox">
 			<button
-				class = "btn-primary w-75"
+				class = "btn-primary text-primary w-75"
 				onclick = { eatBread }
 				disabled = { breadCount >= 30 }
 				aria-disabled = { breadCount >= 30? "true" : "false" }
@@ -85,7 +85,7 @@
 				You have eaten { breadCount } bread{ breadCount == 1? "" : "s" } in your life.
 			</button>
 			<button
-				class = "btn-primary w-50"
+				class = "btn-primary text-primary w-50"
 				onclick = { resetBread }
 			>
 				Puke out all the bread.
@@ -121,7 +121,7 @@
 		</div>
 		<div class = "flex-hbox mt-5">
 			<button
-					class = "btn-primary w-75"
+					class = "btn-primary text-primary w-75"
 					onclick = { eatFood }
 					disabled = { breadCount >= 30 }
 					aria-disabled = { breadCount >= 30? "true" : "false" }
@@ -134,7 +134,7 @@
 		<div class = "flex-hbox">
 			{#each diceFaces as dice (dice)}
 				<button
-					class = "btn-primary w-15 h-15 content-center"
+					class = "btn-primary text-primary w-15 h-15 content-center"
 					onclick = { () => dicePromise = rollDice(dice) }
 				>
 					D{dice}

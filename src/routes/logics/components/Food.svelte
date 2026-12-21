@@ -7,7 +7,7 @@
 </script>
 
 <!-- Component -->
-<p class = "text-3xl">
+<p class = "text-primary text-3xl">
 	{#if selected}
 		[ {sprite} ]
 	{:else}
