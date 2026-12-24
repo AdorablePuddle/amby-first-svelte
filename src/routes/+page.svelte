@@ -21,5 +21,6 @@
 		<ButtonRouter route = "/runes" label = "Goto rune page"/>
 		<ButtonRouter route = "/logics" label = "Goto logic page"/>
 		<ButtonRouter route = "/events" label = "Goto event page"/>
+		<ButtonRouter route = "/bindings" label = "Goto binding page"/>
 	</div>
 </div>
